@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Наш вишлист</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="denied" class="denied" hidden>Доступ закрыт</div>
+
+    <header class="topbar">
+        <div class="logo">our<span>wishlist</span></div>
+        <div class="top-right">
+            <div class="profile-switch" id="profiles"></div>
+            <button id="settingsBtn" class="ghost" title="Настройки">⚙</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 id="heroTitle">Наши желания</h1>
+            <p id="syncStatus">Загрузка…</p>
+        </section>
+
+        <section class="add-form">
+            <input id="title" type="text" placeholder="Что хочется?">
+            <input id="link" type="url" placeholder="Ссылка">
+            <input id="price" type="number" inputmode="numeric" placeholder="Цена, ₽">
+            <select id="priority">
+                <option value="low">Можно потом</option>
+                <option value="medium" selected>Хочется</option>
+                <option value="high">Очень хочется</option>
+            </select>
+            <button id="addBtn">Добавить</button>
+        </section>
+
+        <div class="filters" id="filters">
+            <button data-f="all" class="active">Все</button>
+            <button data-f="wanted">Хочу</button>
+            <button data-f="reserved">Забронировано</button>
+            <button data-f="done">Подарено</button>
+        </div>
+
+        <section id="wishlist" class="wishlist"></section>
+    </main>
+
+    <!-- Spotify-панель: iframe остаётся видимым, просто выезжает -->
+    <div id="drawer" class="drawer">
+        <div id="spotifyEmbed"></div>
+        <div class="add-track">
+            <input id="trackUrl" type="url" placeholder="Ссылка на трек Spotify">
+            <input id="trackTitle" type="text" placeholder="Название (необязательно)">
+            <button id="addTrackBtn">+ В плейлист</button>
+        </div>
+        <ul id="trackList" class="track-list"></ul>
+    </div>
+
+    <footer class="player">
+        <button class="track-info" id="drawerBtn">
+            <div class="cover">♪</div>
+            <div class="track-text">
+                <div class="track-title" id="nowTitle">Плейлист пуст</div>
+                <div class="track-artist">Spotify · открыть список</div>
+            </div>
+        </button>
+
+        <div class="center">
+            <div class="controls">
+                <button id="prevBtn">⏮</button>
+                <button id="playBtn" class="play">▶</button>
+                <button id="nextBtn">⏭</button>
+            </div>
+            <div class="progress">
+                <span id="curTime">0:00</span>
+                <input id="progressBar" type="range" min="0" max="1000" value="0">
+                <span id="durTime">0:00</span>
+            </div>
+        </div>
+        <div class="spacer"></div>
+    </footer>
+
+    <div id="settings" class="modal">
+        <div class="modal-content">
+            <h2>Синхронизация</h2>
+            <p class="hint">Нужен GitHub-токен (fine-grained) только на этот репозиторий, право <b>Contents: Read and write</b>. Хранится только на этом устройстве.</p>
+            <input id="tokenInput" type="password" placeholder="github_pat_…">
+            <div class="row">
+                <button id="saveToken" class="primary">Сохранить</button>
+                <button id="closeSettings" class="ghost">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>

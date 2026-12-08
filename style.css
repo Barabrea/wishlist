@@ -1,0 +1,476 @@
+﻿:root {
+    --bg: #0b0d10;
+    --panel: #121519;
+    --panel2: #171b21;
+    --line: #20262d;
+    --text: #eaeaea;
+    --muted: #8b929c;
+    --accent: #1db954;
+    --danger: #e5484d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter,system-ui,-apple-system,sans-serif;
+    min-height: 100vh;
+    padding-bottom: 130px;
+    -webkit-tap-highlight-color: transparent
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    background: none
+}
+
+input, select {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 13px 14px;
+    border-radius: 12px;
+    outline: none;
+    font: inherit;
+    min-width: 0
+}
+
+    input:focus, select:focus {
+        border-color: var(--accent)
+    }
+
+.denied {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99;
+    font-size: 20px
+}
+
+    .denied[hidden] {
+        display: none
+    }
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: rgba(11,13,16,.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line)
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 19px
+}
+
+    .logo span {
+        color: var(--accent)
+    }
+
+.top-right {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.profile-switch {
+    display: flex;
+    gap: 6px
+}
+
+.profile {
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: .2s
+}
+
+    .profile.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #04140a;
+        font-weight: 700
+    }
+
+.ghost {
+    color: var(--muted);
+    padding: 8px 10px;
+    border-radius: 10px
+}
+
+main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 16px
+}
+
+.hero h1 {
+    font-size: 32px;
+    letter-spacing: -1px
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 14px
+}
+
+.add-form {
+    display: grid;
+    grid-template-columns: 2fr 2fr .9fr 1.1fr auto;
+    gap: 10px;
+    margin: 24px 0 14px
+}
+
+#addBtn, .primary {
+    background: var(--accent);
+    color: #04140a;
+    font-weight: 700;
+    padding: 13px 18px;
+    border-radius: 12px
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-bottom: 16px
+}
+
+    .filters button {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        white-space: nowrap
+    }
+
+        .filters button.active {
+            color: var(--text);
+            border-color: var(--accent)
+        }
+
+.wishlist {
+    display: grid;
+    gap: 12px
+}
+
+.card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    transition: .2s
+}
+
+    .card:hover {
+        background: var(--panel2)
+    }
+
+    .card.done h3 {
+        text-decoration: line-through;
+        color: var(--muted)
+    }
+
+    .card h3 {
+        font-size: 16px;
+        word-break: break-word
+    }
+
+    .card a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 13px
+    }
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    align-items: center
+}
+
+.badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--line)
+}
+
+    .badge.high {
+        color: #ff6b6b
+    }
+
+    .badge.medium {
+        color: #ffb86b
+    }
+
+    .badge.reserved {
+        color: #7ee787
+    }
+
+.card-actions {
+    display: flex;
+    gap: 6px
+}
+
+.icon-btn {
+    background: #1c2228;
+    border-radius: 10px;
+    padding: 10px 12px
+}
+
+    .icon-btn.del {
+        color: var(--danger)
+    }
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 40px 0
+}
+
+.drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 84px;
+    max-height: 70vh;
+    overflow: auto;
+    background: #0e1114;
+    border-top: 1px solid var(--line);
+    padding: 14px 16px;
+    transform: translateY(120%);
+    transition: transform .3s;
+    z-index: 20
+}
+
+    .drawer.open {
+        transform: none
+    }
+
+.add-track {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr auto;
+    gap: 8px;
+    margin: 12px 0
+}
+
+    .add-track button {
+        background: var(--accent);
+        color: #04140a;
+        font-weight: 700;
+        padding: 0 14px;
+        border-radius: 12px
+    }
+
+.track-list {
+    list-style: none;
+    display: grid;
+    gap: 4px
+}
+
+    .track-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 12px;
+        border-radius: 10px;
+        cursor: pointer
+    }
+
+        .track-list li:hover {
+            background: var(--panel2)
+        }
+
+        .track-list li.current {
+            color: var(--accent)
+        }
+
+    .track-list .rm {
+        color: var(--danger);
+        padding: 0 6px
+    }
+
+.player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+    background: #0e1114;
+    border-top: 1px solid var(--line);
+    z-index: 30
+}
+
+.track-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    min-width: 0
+}
+
+.cover {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#1db954,#0e6b33);
+    color: #04140a;
+    font-size: 20px
+}
+
+.track-text {
+    min-width: 0
+}
+
+.track-title {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.track-artist {
+    color: var(--muted);
+    font-size: 12px
+}
+
+.center {
+    display: grid;
+    gap: 4px
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px
+}
+
+    .controls button {
+        font-size: 18px
+    }
+
+.play {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--text);
+    color: #000
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted)
+}
+
+    .progress input {
+        flex: 1;
+        padding: 0;
+        height: 4px;
+        accent-color: var(--accent);
+        background: transparent;
+        border: none
+    }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    align-items: center;
+    justify-content: center;
+    z-index: 50
+}
+
+    .modal.open {
+        display: flex
+    }
+
+.modal-content {
+    background: var(--panel);
+    padding: 24px;
+    border-radius: 18px;
+    width: min(420px,92vw);
+    display: grid;
+    gap: 12px
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4
+}
+
+.row {
+    display: flex;
+    gap: 8px
+}
+
+@media(max-width:760px) {
+    .add-form {
+        grid-template-columns: 1fr 1fr
+    }
+
+    #title, #addBtn {
+        grid-column: 1/-1
+    }
+
+    .player {
+        grid-template-columns: 1fr auto;
+        gap: 8px
+    }
+
+    .spacer, .progress span {
+        display: none
+    }
+
+    .center {
+        grid-column: 1/-1;
+        order: 2
+    }
+
+    .add-track {
+        grid-template-columns: 1fr
+    }
+
+    .drawer {
+        bottom: 120px
+    }
+}
